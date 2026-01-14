@@ -1,11 +1,11 @@
--- 1. APAGAR TABELAS EXISTENTES (Ordem inversa das dependências)
+-- 1. 
 DROP TABLE IF EXISTS olist_order_items CASCADE;
 DROP TABLE IF EXISTS olist_orders CASCADE;
 DROP TABLE IF EXISTS olist_products CASCADE;
 DROP TABLE IF EXISTS olist_customers CASCADE;
 drop table if table exists product_category_name_translation cascade;
 
--- 2. RECRIAR AS TABELAS NA ORDEM CORRETA
+-- 2. 
 
 -- CLIENTS
 CREATE TABLE olist_customers (
@@ -51,6 +51,14 @@ CREATE TABLE olist_order_items (
     price DECIMAL(10,2),
     freight_value DECIMAL(10,2),
     PRIMARY KEY (order_id, order_item_id)
+);
+
+-- SELERS
+CREATE TABLE olist_sellers (
+    seller_id VARCHAR PRIMARY KEY,
+    seller_zip_code_prefix INT,
+    seller_city VARCHAR,
+    seller_state VARCHAR
 );
 
 -- TABLE FOR PRODUCT TRANSLATION TO ENGLISH
